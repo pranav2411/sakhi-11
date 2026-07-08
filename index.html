@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakhi's Birthday Countdown</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="A special, interactive countdown website for Sakhi's birthday on July 11th, made with love by Pranav.">
+    <meta name="author" content="Pranav">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Inter:wght@300..700&family=Outfit:wght@300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Stars/Hearts Floating Background Background (Handled in CSS/JS) -->
+    <div class="heart-container" id="heartContainer"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="app-container">
+
+        <!-- HERO SECTION -->
+        <section class="section hero-section" id="hero">
+            <div class="color-grid">
+                <!-- Grid Block 1: Main Title -->
+                <div class="grid-block block-pink hero-title-block">
+                    <span class="badge">July 11, 2026</span>
+                    <h1 class="hero-title animate-title">SAKHI & PRANAV</h1>
+                    <p class="hero-subtitle">Counting down to the most special day of the year!</p>
+                </div>
+
+                <!-- Grid Block 2: Couple Hero Image -->
+                <div class="grid-block block-blue hero-image-block">
+                    <div class="arch-frame">
+                        <img src="photos/hero_couple.png" alt="Pranav and Sakhi under the stars" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN TIMER SECTION -->
+        <section class="section countdown-section" id="countdown-area">
+            <div class="countdown-wrapper">
+                <h2 class="section-title">The Countdown</h2>
+                <div class="timer-grid" id="timerGrid">
+                    <div class="timer-card card-days">
+                        <span class="timer-value" id="days">00</span>
+                        <span class="timer-label">Days</span>
+                    </div>
+                    <div class="timer-card card-hours">
+                        <span class="timer-value" id="hours">00</span>
+                        <span class="timer-label">Hours</span>
+                    </div>
+                    <div class="timer-card card-minutes">
+                        <span class="timer-value" id="minutes">00</span>
+                        <span class="timer-label">Minutes</span>
+                    </div>
+                    <div class="timer-card card-seconds">
+                        <span class="timer-value" id="seconds">00</span>
+                        <span class="timer-label">Seconds</span>
+                    </div>
+                </div>
+                <div class="birthday-banner hidden" id="birthdayBanner">
+                    <div class="banner-content">
+                        <h2>HAPPY BIRTHDAY SAKHI!</h2>
+                        <p>Wishing you a year filled with infinite smiles, warmth, and love!</p>
+                        <button class="btn btn-celebrate" id="celebrateBtn">
+                            <i data-lucide="sparkles"></i> Shower Love!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR STORY SECTION -->
+        <section class="section story-section" id="story">
+            <div class="story-grid">
+                <div class="story-content block-cream">
+                    <div class="flower-icon"><i data-lucide="heart-handshake"></i></div>
+                    <h2 class="section-title-alt">The Journey of Us</h2>
+                    <p class="story-text">
+                        Every day together is a beautiful chapter, but July 11th is where we highlight the most
+                        beautiful soul who makes life wonderful. From shared coffee dates to listening to late-night
+                        songs, this page is a little celebration of you, Sakhi.
+                    </p>
+                    <p class="story-text-sub">
+                        Scroll down to play our favorite tunes, check out our timeline of events, and see the sweet
+                        wishes waiting for you.
+                    </p>
+                </div>
+                <div class="story-image-block block-pink">
+                    <div class="ticket-frame">
+                        <img src="photos/date_night.png" alt="Our Date Night" class="story-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SAKHI SECTION -->
+        <section class="section sakhi-section" id="about-sakhi">
+            <div class="sakhi-grid">
+                <div class="sakhi-image-block block-blue">
+                    <div class="scallop-frame">
+                        <img src="photos/sakhi_portrait.png" alt="Sakhi's Portrait" class="sakhi-portrait">
+                    </div>
+                </div>
+                <div class="sakhi-details-block block-cream">
+                    <h2 class="section-title-alt">Why You're Special</h2>
+                    <ul class="reasons-list">
+                        <li>
+                            <span class="reason-num">1</span>
+                            <div class="reason-text"><strong>Your Radiant Smile:</strong> It instantly brightens up even
+                                the gloomiest of days.</div>
+                        </li>
+                        <li>
+                            <span class="reason-num">2</span>
+                            <div class="reason-text"><strong>Your Warm Heart:</strong> The kindness and love you spread
+                                to everyone around you is magical.</div>
+                        </li>
+                        <li>
+                            <span class="reason-num">3</span>
+                            <div class="reason-text"><strong>Your Music Taste:</strong> You find the absolute best
+                                melodies that tell our story.</div>
+                        </li>
+                        <li>
+                            <span class="reason-num">4</span>
+                            <div class="reason-text"><strong>Being You:</strong> You are simply irreplaceable, Sakhi,
+                                and I'm lucky to walk by your side.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR SWEET MILESTONES -->
+        <section class="section timeline-section" id="timeline">
+            <div class="timeline-container block-pink">
+                <h2 class="section-title text-white">Our Sweet Milestones</h2>
+                <p class="timeline-subtitle">A few of the beautiful chapters we have written together so far:</p>
+
+                <div class="timeline-content-grid">
+                    <div class="timeline-track">
+                        <div class="timeline-item">
+                            <div class="timeline-time">The Spark</div>
+                            <div class="timeline-details">
+                                <h3>Where it all began</h3>
+                                <p>A simple conversation that instantly clicked and turned into the most beautiful
+                                    chapter of my life.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">First Date</div>
+                            <div class="timeline-details">
+                                <h3>Losing track of time</h3>
+                                <p>Sitting across from you, sharing stories, and wishing that the clock would just stand
+                                    still forever.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Shared Melodies</div>
+                            <div class="timeline-details">
+                                <h3>Our soundtrack</h3>
+                                <p>Connecting through songs, exchange of playlists, and finding the tunes that tell our
+                                    story best.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Everyday Magic</div>
+                            <div class="timeline-details">
+                                <h3>Simply being us</h3>
+                                <p>The laughter, the shared dreams, the inside jokes, and the warmth of knowing we have
+                                    each other.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-image-wrapper">
+                        <div class="fancy-frame">
+                            <img src="photos/special_moment.png" alt="Sunset Walk" class="timeline-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MUSIC PLAYLIST SECTION -->
+        <section class="section playlist-section" id="playlist-area">
+            <h2 class="section-title">Sakhi's Birthday Playlist</h2>
+            <p class="section-subtitle">Click on any song to play it in the corner mini player!</p>
+
+            <div class="playlist-grid">
+                <!-- Song 1 -->
+                <div class="song-card" data-video-id="i52TYO13Nyg" data-title="Sheesha"
+                    data-artist="Mitta Ror & Swara Verma">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">Sheesha</span>
+                            <span class="song-artist">Mitta Ror & Swara Verma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 2 -->
+                <div class="song-card" data-video-id="1uypbHj8-Mk" data-title="Kitab"
+                    data-artist="Mr. Dutt ft. Vipin Foji & Tanu Rawat">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">Kitab</span>
+                            <span class="song-artist">Mr. Dutt ft. Vipin Foji</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 3 -->
+                <div class="song-card" data-video-id="prrmQ4RtMpA" data-title="Gale Lag Ja"
+                    data-artist="Javed Ali & Banjo (De Dana Dan)">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">Gale Lag Ja</span>
+                            <span class="song-artist">De Dana Dan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 4 -->
+                <div class="song-card" data-video-id="rs5gAjNytAo" data-title="Tere Liye"
+                    data-artist="Atif Aslam & Shreya Ghoshal (Prince)">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">Tere Liye</span>
+                            <span class="song-artist">Prince</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 5 -->
+                <div class="song-card" data-video-id="JWFBMztGXE4" data-title="Nadaaniyan" data-artist="Akshath">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">Nadaaniyan</span>
+                            <span class="song-artist">Akshath</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 6 -->
+                <div class="song-card" data-video-id="LlI1IkgP6BQ" data-title="Rang Jo Lagyo"
+                    data-artist="Atif Aslam & Shreya Ghoshal">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">Rang Jo Lagyo</span>
+                            <span class="song-artist">Ramaiya Vastavaiya</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 7 -->
+                <div class="song-card" data-video-id="GX4UPPxhOgA" data-title="My Queen"
+                    data-artist="KD Desirock & Swara Verma">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">My Queen</span>
+                            <span class="song-artist">KD Desirock</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song 8 -->
+                <div class="song-card" data-video-id="qdNeSV5UemY" data-title="Tu Na Samjhe"
+                    data-artist="Hellow Raja & Maxxturnn">
+                    <div class="song-info">
+                        <div class="song-play-icon">
+                            <i data-lucide="play" class="play-state-icon"></i>
+                        </div>
+                        <div class="song-meta">
+                            <span class="song-title">Tu Na Samjhe</span>
+                            <span class="song-artist">Hellow Raja</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WISHES WALL SECTION -->
+        <section class="section wishes-section" id="wishes-area">
+            <h2 class="section-title">Love Notes & Wishes</h2>
+            <p class="section-subtitle">Leave a sweet birthday wish for Sakhi on the board!</p>
+
+            <div class="wishes-board-layout">
+                <!-- Add Wish Form -->
+                <div class="wish-form-card block-cream">
+                    <h3>Add to the board</h3>
+                    <form id="wishForm" class="wish-form">
+                        <div class="form-group">
+                            <label for="wishSender">From</label>
+                            <input type="text" id="wishSender" placeholder="Your Name (e.g. Pranav)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="wishText">Your Birthday Message</label>
+                            <textarea id="wishText" rows="4" placeholder="Write something sweet for Sakhi..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i data-lucide="send"></i> Post Note
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Polaroid Board -->
+                <div class="polaroid-grid" id="polaroidGrid">
+                    <!-- Default Wishes will be rendered by JS, including preloaded love letters from Pranav -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Made with love by Pranav for Sakhi</p>
+            <p class="footer-sub">&copy; 2026 Sakhi's Special Countdown. All images can be replaced in the
+                <code>photos/</code> folder.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- FLOATING MINI YOUTUBE PLAYER -->
+    <div class="mini-player-wrapper" id="miniPlayer">
+        <div class="player-header" id="playerHeader">
+            <div class="drag-handle-indicator">
+                <i data-lucide="grip-horizontal"></i>
+            </div>
+            <div class="current-track-info">
+                <span class="player-track-title" id="playerTrackTitle">No Song Selected</span>
+                <span class="player-track-artist" id="playerTrackArtist">Click playlist below</span>
+            </div>
+            <div class="player-controls-right">
+                <button class="player-btn" id="playerMinimizeBtn" title="Minimize/Maximize Video">
+                    <i data-lucide="minus"></i>
+                </button>
+                <button class="player-btn" id="playerCloseBtn" title="Close Player">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Video Container -->
+        <div class="player-video-container" id="playerVideoContainer">
+            <!-- YouTube Iframe placeholder -->
+            <div id="youtubePlayer"></div>
+        </div>
+
+        <!-- Audio Controls overlay (visible when video is minimized) -->
+        <div class="player-audio-controls" id="playerAudioControls">
+            <button class="audio-control-btn" id="prevSongBtn"><i data-lucide="skip-back"></i></button>
+            <button class="audio-control-btn play-pause-main" id="playPauseBtn"><i data-lucide="play"></i></button>
+            <button class="audio-control-btn" id="nextSongBtn"><i data-lucide="skip-forward"></i></button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script src="script.js"></script>
+    <!-- YouTube IFrame Player API Script -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+
+</html>
