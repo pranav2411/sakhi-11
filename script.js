@@ -179,10 +179,13 @@ function initWishesWall() {
         }
     ];
 
-    // Load wishes from LocalStorage or use default list (with reset if old emoji wishes exist)
+    // Load wishes from LocalStorage or use default list (with one-time version migration to clean old defaults)
     let savedWishes = JSON.parse(localStorage.getItem('sakhi_birthday_wishes'));
-    if (savedWishes && savedWishes.some(w => w.text.includes('❤️') || w.text.includes('🌸') || w.text.includes('💖'))) {
-        savedWishes = null;
+    const wishesVersion = localStorage.getItem('sakhi_wishes_version');
+    
+    if (wishesVersion !== '2') {
+        savedWishes = null; // Clear old state to load new defaults
+        localStorage.setItem('sakhi_wishes_version', '2');
     }
     
     if (!savedWishes || savedWishes.length === 0) {
